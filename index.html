@@ -16,6 +16,7 @@
   --green: #2E7D32;
   --red: #C62828;
   --purple: #6A1B9A;
+  --orange: #E65100;
   --slate: #455A64;
   --bg: #F0F4F8;
   --card: #FFFFFF;
@@ -24,6 +25,8 @@
   --muted: #607D8B;
   --tvts: #1565C0;
   --admin: #00695C;
+  --tnhom: #6A1B9A;
+  --tphong: #BF360C;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
@@ -51,16 +54,18 @@ body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--te
 .btn-white:hover{background:#e3f2fd}
 
 /* ── ROLE TABS ── */
-.role-tabs{display:flex;gap:0;margin-top:20px;position:relative;z-index:1}
+.role-tabs{display:flex;gap:0;margin-top:20px;position:relative;z-index:1;overflow-x:auto}
 .role-tab{
-  padding:12px 28px;font-size:13px;font-weight:700;cursor:pointer;
+  padding:12px 22px;font-size:12px;font-weight:700;cursor:pointer;
   border-radius:12px 12px 0 0;transition:all .2s;
   color:rgba(255,255,255,.6);background:transparent;border:none;
-  font-family:'Be Vietnam Pro',sans-serif;letter-spacing:.3px;
+  font-family:'Be Vietnam Pro',sans-serif;letter-spacing:.3px;white-space:nowrap;
 }
 .role-tab.active-tvts{background:#fff;color:var(--tvts);}
 .role-tab.active-admin{background:#fff;color:var(--admin);}
-.role-tab:not(.active-tvts):not(.active-admin):hover{color:#fff;background:rgba(255,255,255,.1)}
+.role-tab.active-tnhom{background:#fff;color:var(--tnhom);}
+.role-tab.active-tphong{background:#fff;color:var(--tphong);}
+.role-tab:not([class*="active"]):hover{color:#fff;background:rgba(255,255,255,.1)}
 
 /* ── MAIN ── */
 .main{max-width:1100px;margin:0 auto;padding:24px 20px 48px}
@@ -90,6 +95,16 @@ body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--te
 .tog-card.on-cn .tog-switch{background:var(--purple)}
 .tog-card.on-he .tog-switch::after,.tog-card.on-cn .tog-switch::after{left:18px}
 
+/* ── TC5 chế độ chọn ── */
+.tc5-mode-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tc5-btn{padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Be Vietnam Pro',sans-serif;color:var(--muted)}
+.tc5-btn.active{border-color:var(--blue);background:#E3F2FD;color:var(--blue)}
+.tc5-btn.active-cn{border-color:var(--purple);background:#F3E5F5;color:var(--purple)}
+.tc5-btn.active-he{border-color:var(--amber);background:#FFF8E1;color:var(--amber)}
+.tc5-panel{display:none}
+.tc5-panel.show{display:block}
+.tc5-auto-note{background:#E8F5E9;border:1px solid #A5D6A7;border-radius:8px;padding:10px 14px;font-size:12px;color:#2E7D32;margin-top:8px}
+
 /* ── DASHBOARD ── */
 .dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
 .dash-card{background:#fff;border-radius:12px;padding:16px;border:1.5px solid var(--border);text-align:center;position:relative;overflow:hidden}
@@ -105,9 +120,17 @@ body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--te
 .dash-card.c-net .dash-val{color:var(--green)}
 .dash-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
 .rating-pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-top:8px}
-.r-good{background:#E8F5E9;color:#1B5E20}
+.r-xuat-sac{background:#E8F5E9;color:#1B5E20}
+.r-tot{background:#E8F5E9;color:#1B5E20}
 .r-ok{background:#E3F2FD;color:#0D47A1}
+.r-dat{background:#FFF3E0;color:#E65100}
 .r-bad{background:#FFEBEE;color:#B71C1C}
+
+/* ── THƯỞNG card ── */
+.bonus-card{background:linear-gradient(135deg,#FFF8E1,#FFF3E0);border:1.5px solid #FFB300;border-radius:12px;padding:14px 18px;margin-bottom:20px;display:none}
+.bonus-card.show{display:block}
+.bonus-title{font-size:13px;font-weight:800;color:#E65100;margin-bottom:6px}
+.bonus-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#5D4037;margin-top:4px}
 
 /* ── WEIGHT BAR ── */
 .wbar-wrap{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:20px;border:1.5px solid var(--border)}
@@ -120,6 +143,7 @@ body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--te
 .ws4{background:#37474F}
 .ws5{background:#F57F17}
 .ws6{background:#6A1B9A}
+.ws7{background:#BF360C}
 .wbar-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .wleg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);font-weight:600}
 .wleg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
@@ -180,10 +204,12 @@ body.role-tvts .sec-score{color:var(--tvts)}
 body.role-admin .sec-num{background:var(--admin)}
 body.role-admin .sec-pts{background:#E0F2F1;color:var(--admin)}
 body.role-admin .sec-score{color:var(--admin)}
-body.role-tvts .role-accent{color:var(--tvts)}
-body.role-admin .role-accent{color:var(--admin)}
-body.role-tvts .ws1{background:var(--tvts)}
-body.role-admin .ws1{background:var(--admin)}
+body.role-tnhom .sec-num{background:var(--tnhom)}
+body.role-tnhom .sec-pts{background:#F3E5F5;color:var(--tnhom)}
+body.role-tnhom .sec-score{color:var(--tnhom)}
+body.role-tphong .sec-num{background:var(--tphong)}
+body.role-tphong .sec-pts{background:#FBE9E7;color:var(--tphong)}
+body.role-tphong .sec-score{color:var(--tphong)}
 
 /* ── FOOTER ACTIONS ── */
 .footer-bar{
@@ -197,9 +223,12 @@ body.role-admin .ws1{background:var(--admin)}
 .btn-primary-tvts:hover{background:#0D47A1}
 .btn-primary-admin{background:var(--admin);color:#fff}
 .btn-primary-admin:hover{background:#004D40}
+.btn-primary-tnhom{background:var(--tnhom);color:#fff}
+.btn-primary-tnhom:hover{background:#4A148C}
+.btn-primary-tphong{background:var(--tphong);color:#fff}
+.btn-primary-tphong:hover{background:#8D2500}
 .btn-danger{background:#FFEBEE;color:var(--red)}
 .btn-danger:hover{background:#FFCDD2}
-
 
 /* ── SUBMIT ── */
 .btn-submit{background:linear-gradient(135deg,#1B5E20,#2E7D32);color:#fff;box-shadow:0 2px 8px rgba(46,125,50,.3)}
@@ -226,6 +255,12 @@ body.role-admin .ws1{background:var(--admin)}
 /* disabled section */
 .section.disabled{opacity:.45;pointer-events:none}
 .section.disabled .sec-head{cursor:default}
+
+@media(max-width:600px){
+  .info-grid{grid-template-columns:1fr 1fr}
+  .dashboard{grid-template-columns:1fr 1fr}
+  .role-tab{padding:10px 14px;font-size:11px}
+}
 </style>
 </head>
 <body class="role-tvts">
@@ -256,8 +291,10 @@ body.role-admin .ws1{background:var(--admin)}
     </div>
   </div>
   <div class="role-tabs">
-    <button class="role-tab active-tvts" id="tab-tvts" onclick="switchRole('tvts')">👤 Tư vấn Tuyển sinh</button>
-    <button class="role-tab" id="tab-admin" onclick="switchRole('admin')">🗂️ Admin Tuyển sinh</button>
+    <button class="role-tab active-tvts" id="tab-tvts"   onclick="switchRole('tvts')">👤 Tư vấn Tuyển sinh</button>
+    <button class="role-tab" id="tab-admin"  onclick="switchRole('admin')">🗂️ Admin Tuyển sinh</button>
+    <button class="role-tab" id="tab-tnhom"  onclick="switchRole('tnhom')">👥 Trưởng nhóm</button>
+    <button class="role-tab" id="tab-tphong" onclick="switchRole('tphong')">🏫 Trưởng phòng</button>
   </div>
 </div>
 
@@ -289,10 +326,8 @@ body.role-admin .ws1{background:var(--admin)}
     </div>
   </div>
 
-  <!-- TOGGLES -->
-  <div class="toggle-bar" style="margin-top:14px" id="toggle-bar">
-    <!-- rendered by JS -->
-  </div>
+  <!-- TOGGLES (TC5 chế độ) -->
+  <div id="toggle-bar" style="margin-top:14px"></div>
 
   <!-- DASHBOARD -->
   <div class="dashboard">
@@ -313,6 +348,12 @@ body.role-admin .ws1{background:var(--admin)}
       <div class="dash-val" id="d-net">0</div>
       <div id="d-rpill"></div>
     </div>
+  </div>
+
+  <!-- THƯỞNG vượt KPI -->
+  <div class="bonus-card" id="bonus-card">
+    <div class="bonus-title">🏆 Đủ điều kiện xét thưởng vượt KPI (≥ 95đ)</div>
+    <div id="bonus-detail"></div>
   </div>
 
   <!-- WEIGHT BAR -->
@@ -340,126 +381,117 @@ const $ = id => document.getElementById(id);
 // ══════════════════════════════════════════════════════════════
 //  DATA DEFINITIONS
 // ══════════════════════════════════════════════════════════════
+// TC5: 1 section 3 chế độ, luôn max 10đ
+// mode: 'ps' (mặc định) | 'cn' | 'he'
+
 const ROLES = {
 
   tvts: {
     label: 'Tư vấn Tuyển sinh',
-    toggles: ['he','cn'],
+    hasTC5: true,
     sections: [
       {
         id:'s1', num:'1', name:'Ghi danh mới', baseMax:30,
         sub: [
           {
-            id:'gdm', name:'Số HS ghi danh mới theo tháng (KPI cá nhân)',
-            std:'Tỷ lệ HS thực đạt / KPI tháng × 9 điểm',
-            baseMax:9, type:'ratio',
+            id:'gdm', name:'Số HS ghi danh mới (KPI cá nhân)',
+            std:'Thực đạt / KPI tháng × 10đ · Tuyến tính',
+            baseMax:10, type:'ratio',
             inputs:[
               {id:'gdm_kpi',lbl:'KPI tháng (chỉ tiêu)',vio:false},
               {id:'gdm_act',lbl:'Thực tế đạt được',vio:false},
             ]
           },
           {
-            id:'conv', name:'Conversion rate – Entrance Test (Pass) → Closed Won',
-            std:'Tỷ lệ thực tế / 50% × 9đ · Đạt 50% = full 9đ · Dưới 50% tính theo tỷ lệ',
-            baseMax:9, type:'ratio_conv',
-            inputs:[
-              {id:'conv_kpi',lbl:'Tổng HS tham gia Entrance Test (Pass)',vio:false},
-              {id:'conv_act',lbl:'Số HS GDM thực đạt (Closed Won)',vio:false},
-            ]
-          },
-          {
             id:'leads', name:'Thời gian xử lý leads',
-            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 9h00 sáng hôm sau',
-            baseMax:6, type:'deduct', dp:2,
+            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 9:00 sáng hôm sau',
+            baseMax:8, type:'deduct', dp:2,
             inputs:[{id:'leads_v',lbl:'Số lần vi phạm',vio:true}]
           },
           {
+            id:'conv', name:'Conversion rate – Entrance Test (Pass) → Closed Won',
+            std:'KPI tỷ lệ chuyển đổi = 50% · Thực đạt / 50% × 6đ',
+            baseMax:6, type:'ratio_conv',
+            inputs:[
+              {id:'conv_et',lbl:'Tổng HS tham gia ET (Pass)',vio:false},
+              {id:'conv_act',lbl:'Số HS Closed Won',vio:false},
+            ]
+          },
+          {
             id:'crm', name:'Cập nhật dữ liệu HS vào CRM',
-            std:'Đúng quy trình · Đầy đủ thông tin · Không quá 24h sau khi liên hệ',
+            std:'Đúng quy trình · Đầy đủ · Không quá 24h sau liên hệ',
             baseMax:6, type:'deduct', dp:2,
             inputs:[{id:'crm_v',lbl:'Số lần vi phạm',vio:true}]
           },
         ]
       },
       {
-        id:'s2', num:'2', name:'Tái ghi danh', baseMax:40,
+        id:'s2', num:'2', name:'Chăm sóc & giữ chân học sinh', baseMax:40,
         sub: [
           {
             id:'phhs', name:'Tiếp nhận & xử lý phản hồi PHHS',
-            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 9h00 sáng hôm sau',
-            baseMax:16, type:'deduct', dp:2,
+            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 9:00 sáng hôm sau',
+            baseMax:12, type:'deduct', dp:2,
             inputs:[{id:'phhs_v',lbl:'Số lần vi phạm',vio:true}]
           },
           {
-            id:'tb', name:'Thông báo kịp thời & đầy đủ & đúng thông tin đến PHHS',
+            id:'tb', name:'Thông báo kịp thời & đúng thông tin đến PHHS',
             std:'Thực hiện đúng quy trình · Không ghi nhận phản ánh từ PHHS',
-            baseMax:12, type:'deduct', dp:2,
+            baseMax:8, type:'deduct', dp:2,
             inputs:[{id:'tb_v',lbl:'Số lần vi phạm',vio:true}]
           },
           {
-            id:'pa', name:'Phản ánh tiêu cực nghiêm trọng liên quan đến cá nhân TVTS / cơ sở',
-            std:'Không ghi nhận phản ánh từ PHHS',
-            baseMax:12, type:'deduct', dp:2,
+            id:'pa', name:'Phản ánh tiêu cực nghiêm trọng',
+            std:'Liên quan cá nhân TVTS · Phải có biên bản chính thức',
+            baseMax:8, type:'deduct', dp:2,
             inputs:[{id:'pa_v',lbl:'Số phản ánh nghiêm trọng',vio:true}]
+          },
+          {
+            id:'tgd', name:'Hồ sơ TGD cá nhân – lũy kế',
+            std:'OFF → Full 12đ tự động · ON: Mốc 1 đến 31/03 = 60% · Mốc 2 đến 25/06 = 90%',
+            baseMax:12, type:'tgd',
+            inputs:[
+              {id:'tgd_kpi',lbl:'KPI lũy kế (HS)',vio:false},
+              {id:'tgd_act',lbl:'Thực đạt lũy kế (HS)',vio:false},
+            ],
+            hasTgdToggle: true
           },
         ]
       },
       {
-        id:'s3', num:'3', name:'Đón trả – Vận hành cơ sở & Phối hợp các BP', baseMax:10,
+        id:'s3', num:'3', name:'Đón trả – Vận hành cơ sở & Phối hợp', baseMax:10,
         single:true,
-        std:'Không ghi nhận phản ánh từ PHHS / BGH / đồng nghiệp',
+        std:'Không ghi nhận phản ánh từ PHHS / BGH / đồng nghiệp · Có bằng chứng khi vi phạm',
         type:'deduct', dp:2,
         inputs:[{id:'dt_v',lbl:'Số lần vi phạm',vio:true}]
       },
       {
-        id:'s4', num:'4', name:'Tinh thần thái độ tác phong làm việc', baseMax:10,
+        id:'s4', num:'4', name:'Tinh thần – Thái độ – Tác phong', baseMax:10,
         single:true,
-        std:'Không ghi nhận phản ánh từ PHHS / BGH / đồng nghiệp',
+        std:'Đi làm đúng giờ · Trang phục đúng quy định · Thái độ chuyên nghiệp',
         type:'deduct', dp:2,
         inputs:[{id:'tt_v',lbl:'Số lần vi phạm',vio:true}]
       },
       {
-        id:'s5', num:'5', name:'Công việc phát sinh khác', baseMax:10,
-        single:true,
-        std:'Hoàn thành đúng hạn, đúng yêu cầu',
-        type:'deduct', dp:2,
-        inputs:[{id:'ps_v',lbl:'Số đầu việc chưa đạt / trễ hạn',vio:true}],
-        isDynamic: true, dynamicKey:'ps'
-      },
-      {
-        id:'s6', num:'6', name:'Công nợ học phí', baseMax:5,
-        single:true, toggleKey:'cn',
-        std:'≥95% PH đóng đúng hạn · Không tính TH BGĐ đã duyệt gia hạn',
-        type:'ratio_cn',
-        inputs:[
-          {id:'cn_t',lbl:'Tổng PH có công nợ',vio:false},
-          {id:'cn_d',lbl:'Số PH đã đóng đúng hạn',vio:false},
-          {id:'cn_exc',lbl:'TH BGĐ duyệt gia hạn',vio:false},
-        ]
-      },
-      {
-        id:'s7', num:'7', name:'Chương trình Hè', baseMax:5,
-        single:true, toggleKey:'he',
-        std:'Số HS thực đạt / KPI chương trình Hè · Đợt 1: 31/05 · Đợt 2 (lũy kế): 30/06',
-        type:'ratio',
-        inputs:[
-          {id:'he_kpi',lbl:'KPI Hè (chỉ tiêu)',vio:false},
-          {id:'he_act',lbl:'Thực tế đạt được',vio:false},
-        ]
+        id:'s5', num:'5', name:'Công việc phát sinh / Công nợ / Chương trình Hè', baseMax:10,
+        single:true, isTC5:true,
+        std:'',
+        type:'tc5',
+        inputs:[]
       },
     ]
   },
 
   admin: {
     label: 'Admin Tuyển sinh',
-    toggles: ['he'],
+    hasTC5: true,
     sections: [
       {
         id:'as1', num:'1', name:'Ghi danh mới (theo tổng trường)', baseMax:30,
         sub: [
           {
-            id:'agdm', name:'Số HS ghi danh mới theo tháng (KPI tổng trường)',
-            std:'Tỷ lệ HS thực đạt / KPI tháng × 12 điểm',
+            id:'agdm', name:'Số HS ghi danh mới (KPI tổng trường)',
+            std:'Thực đạt / KPI tháng × 12đ · Tuyến tính · Nguồn: CRM – Closed Won',
             baseMax:12, type:'ratio',
             inputs:[
               {id:'agdm_kpi',lbl:'KPI tháng (chỉ tiêu)',vio:false},
@@ -467,13 +499,13 @@ const ROLES = {
             ]
           },
           {
-            id:'afb', name:'Theo dõi, phản hồi inbox fanpage, xử lý & phân chia leads các kênh',
-            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 8h00 sáng hôm sau',
+            id:'afb', name:'Theo dõi & phân chia leads các kênh',
+            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 8:00 sáng hôm sau · Chia lead đúng quy trình',
             baseMax:9, type:'deduct', dp:2,
             inputs:[{id:'afb_v',lbl:'Số lần vi phạm',vio:true}]
           },
           {
-            id:'atxl', name:'Thi xếp lớp (tổ chức, hồ sơ, bài thi, điểm thi)',
+            id:'atxl', name:'Tổ chức Entrance Test (đề test, hồ sơ, bài thi, điểm thi)',
             std:'Thực hiện đúng quy trình · Không ghi nhận phản ánh từ PHHS',
             baseMax:9, type:'deduct', dp:2,
             inputs:[{id:'atxl_v',lbl:'Số lần vi phạm',vio:true}]
@@ -481,75 +513,194 @@ const ROLES = {
         ]
       },
       {
-        id:'as2', num:'2', name:'Tái ghi danh (theo tổng trường)', baseMax:40,
+        id:'as2', num:'2', name:'Chăm sóc & giữ chân học sinh', baseMax:40,
         sub: [
           {
             id:'aphhs', name:'Tiếp nhận & xử lý phản hồi PHHS',
-            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 8h00 sáng hôm sau',
+            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 8:00 sáng hôm sau',
             baseMax:20, type:'deduct', dp:2,
             inputs:[{id:'aphhs_v',lbl:'Số lần vi phạm',vio:true}]
           },
           {
             id:'ahs', name:'Hồ sơ học sinh',
-            std:'Thực hiện đúng quy trình · Không ghi nhận phản ánh từ PHHS',
+            std:'Thu thập & kiểm tra hồ sơ nhập học đúng quy trình',
             baseMax:12, type:'deduct', dp:2,
             inputs:[{id:'ahs_v',lbl:'Số lần vi phạm',vio:true}]
           },
           {
             id:'adf', name:'Đồng phục & giáo trình',
-            std:'Thực hiện đúng quy trình · Không ghi nhận phản ánh từ PHHS',
+            std:'Phân phát đúng quy trình · Không ghi nhận phản ánh từ PHHS',
             baseMax:8, type:'deduct', dp:2,
             inputs:[{id:'adf_v',lbl:'Số lần vi phạm',vio:true}]
           },
         ]
       },
       {
-        id:'as3', num:'3', name:'Đón trả – Vận hành cơ sở & Phối hợp các BP', baseMax:10,
+        id:'as3', num:'3', name:'Đón trả – Vận hành cơ sở & Phối hợp', baseMax:10,
         single:true,
         std:'Không ghi nhận phản ánh từ PHHS / BGH / đồng nghiệp',
         type:'deduct', dp:2,
         inputs:[{id:'adt_v',lbl:'Số lần vi phạm',vio:true}]
       },
       {
-        id:'as4', num:'4', name:'Tinh thần thái độ tác phong làm việc', baseMax:10,
+        id:'as4', num:'4', name:'Tinh thần – Thái độ – Tác phong', baseMax:10,
         single:true,
-        std:'Không ghi nhận phản ánh từ PHHS / BGH / đồng nghiệp',
+        std:'Đi làm đúng giờ · Trang phục đúng quy định · Thái độ chuyên nghiệp',
         type:'deduct', dp:2,
         inputs:[{id:'att_v',lbl:'Số lần vi phạm',vio:true}]
       },
       {
-        id:'as5', num:'5', name:'Công việc phát sinh khác', baseMax:10,
-        single:true,
-        std:'Hoàn thành đúng hạn, đúng yêu cầu',
-        type:'deduct', dp:2,
-        inputs:[{id:'aps_v',lbl:'Số đầu việc chưa đạt / trễ hạn',vio:true}],
-        isDynamic: true, dynamicKey:'ps'
+        id:'as5', num:'5', name:'Công việc phát sinh / Công nợ / Chương trình Hè', baseMax:10,
+        single:true, isTC5:true,
+        std:'',
+        type:'tc5',
+        inputs:[]
+      },
+    ]
+  },
+
+  tnhom: {
+    label: 'Trưởng nhóm Tuyển sinh',
+    hasTC5: true,
+    sections: [
+      {
+        id:'tn1', num:'1', name:'Ghi danh mới & Tái ghi danh nhóm', baseMax:30,
+        sub: [
+          {
+            id:'tngdm', name:'GDM nhóm tháng',
+            std:'Thực đạt / KPI tháng nhóm × 15đ · Tuyến tính · Nguồn: CRM – Closed Won nhóm',
+            baseMax:15, type:'ratio',
+            inputs:[
+              {id:'tngdm_kpi',lbl:'KPI tháng nhóm',vio:false},
+              {id:'tngdm_act',lbl:'Thực tế đạt được',vio:false},
+            ]
+          },
+          {
+            id:'tntgd', name:'Hồ sơ TGD nhóm – lũy kế',
+            std:'OFF → Full 15đ tự động · ON: Mốc 1 đến 31/03 = 60% · Mốc 2 đến 25/06 = 90%',
+            baseMax:15, type:'tgd',
+            inputs:[
+              {id:'tntgd_kpi',lbl:'KPI lũy kế nhóm (HS)',vio:false},
+              {id:'tntgd_act',lbl:'Thực đạt lũy kế nhóm (HS)',vio:false},
+            ],
+            hasTgdToggle: true
+          },
+        ]
       },
       {
-        id:'as6', num:'6', name:'Chương trình Hè', baseMax:5,
-        single:true, toggleKey:'he',
-        std:'Số HS thực đạt / KPI chương trình Hè · Đợt 1: 31/05 · Đợt 2 (lũy kế): 30/06',
+        id:'tn2', num:'2', name:'Chăm sóc & xử lý phản hồi PHHS', baseMax:30,
+        sub: [
+          {
+            id:'tnphhs', name:'Tiếp nhận & xử lý phản hồi PHHS (của chính Trưởng nhóm)',
+            std:'Trong giờ: ≤30 phút · Ngoài giờ: trước 9:00 sáng hôm sau',
+            baseMax:15, type:'deduct', dp:2,
+            inputs:[{id:'tnphhs_v',lbl:'Số lần vi phạm',vio:true}]
+          },
+          {
+            id:'tnpa', name:'Phản ánh nghiêm trọng có biên bản',
+            std:'Liên quan trực tiếp đến Trưởng nhóm hoặc nhóm phụ trách · Phải có biên bản chính thức',
+            baseMax:15, type:'deduct', dp:2,
+            inputs:[{id:'tnpa_v',lbl:'Số phản ánh nghiêm trọng',vio:true}]
+          },
+        ]
+      },
+      {
+        id:'tn3', num:'3', name:'Đón trả – Vận hành – Giám sát nhóm', baseMax:15,
+        single:true,
+        std:'Thực hiện đúng quy trình đón trả · Phối hợp bộ phận · Hướng dẫn quy trình cho TVTS trong nhóm',
+        type:'deduct', dp:2,
+        inputs:[{id:'tndt_v',lbl:'Số lần vi phạm',vio:true}]
+      },
+      {
+        id:'tn4', num:'4', name:'Thái độ – Tác phong & Hỗ trợ nhóm', baseMax:15,
+        single:true,
+        std:'Đi làm đúng giờ · Trang phục đúng quy định · Hỗ trợ TVTS trong nhóm nắm quy trình',
+        type:'deduct', dp:2,
+        inputs:[{id:'tntt_v',lbl:'Số lần vi phạm',vio:true}]
+      },
+      {
+        id:'tn5', num:'5', name:'Công việc phát sinh / Công nợ / Chương trình Hè', baseMax:10,
+        single:true, isTC5:true,
+        std:'',
+        type:'tc5',
+        inputs:[]
+      },
+    ]
+  },
+
+  tphong: {
+    label: 'Trưởng phòng Tuyển sinh',
+    hasTC5: true,
+    sections: [
+      {
+        id:'tp1', num:'1', name:'Ghi danh mới toàn trường', baseMax:20,
+        single:true,
+        std:'Thực đạt / KPI tháng tổng trường × 20đ · Tuyến tính · Nguồn: CRM – Closed Won',
         type:'ratio',
         inputs:[
-          {id:'ahe_kpi',lbl:'KPI Hè (chỉ tiêu)',vio:false},
-          {id:'ahe_act',lbl:'Thực tế đạt được',vio:false},
+          {id:'tpgdm_kpi',lbl:'KPI tháng tổng trường',vio:false},
+          {id:'tpgdm_act',lbl:'Thực tế đạt được',vio:false},
         ]
+      },
+      {
+        id:'tp2', num:'2', name:'Tái ghi danh toàn trường – lũy kế', baseMax:20,
+        single:true,
+        std:'OFF → Full 20đ tự động · ON: Mốc 1 đến 31/03 = 60% · Mốc 2 đến 25/06 = 90% · Nguồn: Hồ sơ TGD đã ký xác nhận',
+        type:'tgd',
+        inputs:[
+          {id:'tptgd_kpi',lbl:'KPI lũy kế (HS)',vio:false},
+          {id:'tptgd_act',lbl:'Thực đạt lũy kế (HS)',vio:false},
+        ],
+        hasTgdToggle: true
+      },
+      {
+        id:'tp3', num:'3', name:'Thông báo phụ huynh học sinh', baseMax:15,
+        single:true,
+        std:'Thông báo kịp thời & đúng thông tin · Thực hiện đúng quy trình',
+        type:'deduct', dp:2,
+        inputs:[{id:'tptb_v',lbl:'Số lần vi phạm',vio:true}]
+      },
+      {
+        id:'tp4', num:'4', name:'Xử lý phản ánh nghiêm trọng', baseMax:15,
+        single:true,
+        std:'Xử lý kịp thời & hiệu quả · Không để phản ánh leo thang lên BGĐ do chậm xử lý',
+        type:'deduct', dp:2,
+        inputs:[{id:'tppa_v',lbl:'Số phản ánh nghiêm trọng / vi phạm',vio:true}]
+      },
+      {
+        id:'tp5', num:'5', name:'Vận hành cơ sở & Phối hợp phòng ban', baseMax:10,
+        single:true,
+        std:'Vận hành cơ sở thông suốt · Phối hợp hiệu quả · Không ghi nhận vi phạm từ BGH / phòng ban',
+        type:'deduct', dp:2,
+        inputs:[{id:'tpvh_v',lbl:'Số lần vi phạm',vio:true}]
+      },
+      {
+        id:'tp6', num:'6', name:'Báo cáo BGĐ', baseMax:10,
+        single:true,
+        std:'Nộp đúng hạn & đủ nội dung · Số liệu kiểm chứng từ CRM · Mỗi lần nộp trễ/thiếu = 1 vi phạm',
+        type:'deduct', dp:2,
+        inputs:[{id:'tpbc_v',lbl:'Số lần vi phạm',vio:true}]
+      },
+      {
+        id:'tp7', num:'7', name:'Công việc phát sinh / Công nợ / Chương trình Hè', baseMax:10,
+        single:true, isTC5:true,
+        std:'',
+        type:'tc5',
+        inputs:[]
       },
     ]
   }
-};
 
-// Toggle config per role
-const TOGGLE_DEFS = {
-  he: { label:'Chương trình Hè', sub:'Kích hoạt tháng 3–6', cls:'on-he' },
-  cn: { label:'Công nợ học phí', sub:'Kích hoạt theo đợt thu', cls:'on-cn' },
 };
 
 // ══════════════════════════════════════════════════════════════
 //  STATE
 // ══════════════════════════════════════════════════════════════
 let curRole = 'tvts';
-let toggleState = { he: false, cn: false };
+// TC5 mode per role (ps / cn / he)
+let tc5Mode = { tvts:'ps', admin:'ps', tnhom:'ps', tphong:'ps' };
+// TGD toggle per sub id
+let tgdOn = {};
 
 // ══════════════════════════════════════════════════════════════
 //  ROLE SWITCH
@@ -558,91 +709,60 @@ function switchRole(role) {
   curRole = role;
   document.body.className = 'role-' + role;
   $('h-title').textContent = 'ĐÁNH GIÁ HIỆU SUẤT – ' + ROLES[role].label.toUpperCase();
-  $('tab-tvts').className = 'role-tab' + (role==='tvts' ? ' active-tvts' : '');
-  $('tab-admin').className = 'role-tab' + (role==='admin' ? ' active-admin' : '');
+  ['tvts','admin','tnhom','tphong'].forEach(r => {
+    const tab = $('tab-' + r);
+    tab.className = 'role-tab' + (r === role ? ' active-' + r : '');
+  });
   $('btn-export').className = 'btn btn-xl btn-primary-' + role;
-  toggleState = { he: false, cn: false };
-  renderToggles();
+  tgdOn = {};
+  renderToggleBar();
   renderSections();
   calc();
 }
 
 // ══════════════════════════════════════════════════════════════
-//  TOGGLES
+//  TC5 TOGGLE BAR (chế độ luân phiên)
 // ══════════════════════════════════════════════════════════════
-function renderToggles() {
+function renderToggleBar() {
   const bar = $('toggle-bar');
-  const role = ROLES[curRole];
-  bar.innerHTML = role.toggles.map(key => {
-    const d = TOGGLE_DEFS[key];
-    const on = toggleState[key];
-    return `<div class="tog-card ${on ? d.cls : ''}" onclick="toggle('${key}')">
-      <div class="tog-switch"></div>
-      <div>
-        <div class="tog-label">${d.label}</div>
-        <div class="tog-sub">${d.sub}</div>
+  const mode = tc5Mode[curRole];
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;width:100%">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);min-width:120px">TC Phát sinh / CN / Hè:</div>
+      <div class="tc5-mode-bar" style="margin-bottom:0">
+        <button class="tc5-btn ${mode==='ps'?'active':''}" onclick="setTC5('ps')">📋 Phát sinh (Mặc định)</button>
+        <button class="tc5-btn ${mode==='cn'?'active-cn':''}" onclick="setTC5('cn')">💰 Công nợ học phí</button>
+        <button class="tc5-btn ${mode==='he'?'active-he':''}" onclick="setTC5('he')">☀️ Chương trình Hè</button>
       </div>
+      <div style="font-size:10px;color:var(--muted);flex:1;text-align:right">Tối đa luôn 10đ · Trưởng phòng chọn chế độ mỗi tháng</div>
     </div>`;
-  }).join('');
 }
 
-function toggle(key) {
-  toggleState[key] = !toggleState[key];
-  renderToggles();
-  updateSectionStates();
-  updateWeightBar();
+function setTC5(mode) {
+  tc5Mode[curRole] = mode;
+  renderToggleBar();
+  // Re-render TC5 panel
+  const role = ROLES[curRole];
+  role.sections.forEach(sec => {
+    if (sec.isTC5) reRenderTC5Panel(sec);
+  });
   calc();
 }
 
 // ══════════════════════════════════════════════════════════════
-//  DYNAMIC WEIGHTS
+//  TGD TOGGLE
 // ══════════════════════════════════════════════════════════════
-function getWeights() {
-  const role = ROLES[curRole];
-  const he = toggleState.he;
-  const cn = toggleState.cn && role.toggles.includes('cn');
-  // ps (phát sinh) loses 5% per active toggle
-  let psBase = 10;
-  if (he) psBase -= 5;
-  if (cn) psBase -= 5;
-  return { psMax: Math.max(psBase, 0) };
-}
-
-function getSectionMax(sec) {
-  if (sec.isDynamic) return getWeights().psMax;
-  if (sec.toggleKey && !toggleState[sec.toggleKey]) return 0;
-  return sec.baseMax;
-}
-
-function getSubMax(sub) {
-  return sub.baseMax;
-}
-
-// ══════════════════════════════════════════════════════════════
-//  WEIGHT BAR
-// ══════════════════════════════════════════════════════════════
-function updateWeightBar() {
-  const role = ROLES[curRole];
-  const segs = [];
-  const colors = ['ws1','ws2','ws3','ws4','ws5','ws6'];
-  let ci = 0;
-  role.sections.forEach(sec => {
-    const mx = getSectionMax(sec);
-    if (mx > 0) {
-      segs.push({ label: sec.name, pct: mx, cls: colors[ci % colors.length] });
-      ci++;
-    }
-  });
-  const wbar = $('wbar');
-  const wleg = $('wleg');
-  wbar.innerHTML = segs.map(s =>
-    `<div class="wbar-seg ${s.cls}" style="width:${s.pct}%" title="${s.label}: ${s.pct}đ">
-      ${s.pct >= 8 ? s.pct+'đ' : ''}
-    </div>`
-  ).join('');
-  wleg.innerHTML = segs.map(s =>
-    `<div class="wleg"><div class="wleg-dot ${s.cls}"></div>${s.label}: <b>${s.pct}đ</b></div>`
-  ).join('');
+function toggleTGD(subId) {
+  tgdOn[subId] = !tgdOn[subId];
+  const btn = $('tgd-btn-' + subId);
+  if (btn) {
+    btn.textContent = tgdOn[subId] ? '✅ TGD đang theo dõi (ON)' : '⬜ TGD không áp dụng tháng này (OFF)';
+    btn.style.background = tgdOn[subId] ? '#E8F5E9' : '#F5F5F5';
+    btn.style.borderColor = tgdOn[subId] ? '#4CAF50' : '#CFD8DC';
+  }
+  const inp = $('tgd-inputs-' + subId);
+  if (inp) inp.style.display = tgdOn[subId] ? 'flex' : 'none';
+  calc();
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -652,15 +772,21 @@ function renderSections() {
   const role = ROLES[curRole];
   const container = $('kpi-sections');
   container.innerHTML = role.sections.map(sec => renderSection(sec)).join('');
-  updateSectionStates();
   updateWeightBar();
 }
 
 function renderSection(sec) {
   const mx = sec.baseMax;
-  const bodyHtml = sec.single ? renderSingleBody(sec) : renderSubBody(sec);
+  let bodyHtml;
+  if (sec.isTC5) {
+    bodyHtml = renderTC5Body(sec);
+  } else if (sec.single) {
+    bodyHtml = renderSingleBody(sec);
+  } else {
+    bodyHtml = renderSubBody(sec);
+  }
   return `
-  <div class="section${sec.single ? ' single-crit' : ''}" id="sec-${sec.id}">
+  <div class="section${sec.single||sec.isTC5 ? ' single-crit' : ''}" id="sec-${sec.id}">
     <div class="sec-head open" onclick="toggleSec('${sec.id}')">
       <div class="sec-htitle">
         <div class="sec-num">${sec.num}</div>
@@ -669,7 +795,7 @@ function renderSection(sec) {
         </div>
       </div>
       <div class="sec-right">
-        <span class="sec-pts">${mx}đ</span>
+        <span class="sec-pts" id="pts-${sec.id}">${mx}đ</span>
         <span class="sec-score" id="score-${sec.id}">0 / ${mx}</span>
         <span class="sec-chevron">▼</span>
       </div>
@@ -680,7 +806,148 @@ function renderSection(sec) {
   </div>`;
 }
 
+function renderTC5Body(sec) {
+  const mode = tc5Mode[curRole];
+  return `
+    <div id="tc5-wrap-${sec.id}">
+      ${tc5PanelHTML(sec, mode)}
+    </div>`;
+}
+
+function tc5PanelHTML(sec, mode) {
+  if (mode === 'ps') {
+    return `
+      <div class="sub-crit">
+        <div class="sub-head">
+          <div>
+            <div class="sub-name">Công việc phát sinh (Mặc định)</div>
+            <div class="sub-std">Trưởng phòng liệt kê đầu việc từ đầu tháng · Cuối tháng đánh giá % hoàn thành</div>
+            <div class="sub-std" style="margin-top:4px;color:#2E7D32">📌 Tháng không phát sinh → tự động full 10đ</div>
+            <div class="sub-std" style="margin-top:4px">≥90% → 10đ · 70–89% → 8đ · 50–69% → 5đ · &lt;50% → 0đ</div>
+          </div>
+          <span class="sub-maxbadge">Tối đa: 10đ</span>
+        </div>
+        <div class="input-row">
+          <div class="igrp">
+            <span class="ilbl">Tổng đầu việc giao</span>
+            <input class="if" type="number" min="0" id="ps5_total_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+          <div class="igrp">
+            <span class="ilbl">Số đầu việc hoàn thành</span>
+            <input class="if" type="number" min="0" id="ps5_done_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sec.id}">0</div></div>
+          <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sec.id}">0</div></div>
+          <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sec.id}">0</div></div>
+          <div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ HT</div><div class="res-val" id="rp-${sec.id}">—</div></div>
+        </div>
+        <textarea class="note-inp" id="note-${sec.id}" placeholder="Ghi chú đầu việc..." rows="1"></textarea>
+      </div>`;
+  } else if (mode === 'cn') {
+    return `
+      <div class="sub-crit">
+        <div class="sub-head">
+          <div>
+            <div class="sub-name">Công nợ học phí</div>
+            <div class="sub-std">Tỷ lệ PHHS đóng học phí đúng hạn · Không tính TH BGĐ đã phê duyệt gia hạn</div>
+            <div class="sub-std" style="margin-top:4px">≥95% → 10đ · 90–94% → 6đ · &lt;90% → 3đ</div>
+          </div>
+          <span class="sub-maxbadge">Tối đa: 10đ</span>
+        </div>
+        <div class="input-row">
+          <div class="igrp">
+            <span class="ilbl">Tổng PHHS có công nợ</span>
+            <input class="if" type="number" min="0" id="cn5_tot_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+          <div class="igrp">
+            <span class="ilbl">Số PHHS đã đóng đúng hạn</span>
+            <input class="if" type="number" min="0" id="cn5_done_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+          <div class="igrp">
+            <span class="ilbl">TH BGĐ duyệt gia hạn</span>
+            <input class="if" type="number" min="0" id="cn5_exc_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sec.id}">0</div></div>
+          <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sec.id}">0</div></div>
+          <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sec.id}">0</div></div>
+          <div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ đóng</div><div class="res-val" id="rp-${sec.id}">—</div></div>
+        </div>
+        <textarea class="note-inp" id="note-${sec.id}" placeholder="Ghi chú..." rows="1"></textarea>
+      </div>`;
+  } else { // he
+    return `
+      <div class="sub-crit">
+        <div class="sub-head">
+          <div>
+            <div class="sub-name">Chương trình Hè</div>
+            <div class="sub-std">Nhập KPI Hè + Thực đạt · Đợt 1: đến 31/05 · Đợt 2 (lũy kế): đến 30/06</div>
+            <div class="sub-std" style="margin-top:4px">Thực đạt / KPI Hè × 10đ · Tuyến tính 0–10đ</div>
+          </div>
+          <span class="sub-maxbadge">Tối đa: 10đ</span>
+        </div>
+        <div class="input-row">
+          <div class="igrp">
+            <span class="ilbl">KPI Hè (chỉ tiêu)</span>
+            <input class="if" type="number" min="0" id="he5_kpi_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+          <div class="igrp">
+            <span class="ilbl">Thực tế đạt được</span>
+            <input class="if" type="number" min="0" id="he5_act_${sec.id}" placeholder="0" oninput="calc()">
+          </div>
+        </div>
+        <div class="result-row">
+          <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sec.id}">0</div></div>
+          <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sec.id}">0</div></div>
+          <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sec.id}">0</div></div>
+          <div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sec.id}">—</div></div>
+        </div>
+        <textarea class="note-inp" id="note-${sec.id}" placeholder="Ghi chú..." rows="1"></textarea>
+      </div>`;
+  }
+}
+
+function reRenderTC5Panel(sec) {
+  const wrap = $('tc5-wrap-' + sec.id);
+  if (wrap) wrap.innerHTML = tc5PanelHTML(sec, tc5Mode[curRole]);
+}
+
 function renderSingleBody(sec) {
+  const isTGD = sec.type === 'tgd';
+  if (isTGD) {
+    const on = tgdOn[sec.id] || false;
+    return `
+      <div class="sub-crit">
+        <div class="sub-head">
+          <div>
+            <div class="sub-std">${sec.std}</div>
+          </div>
+          <span class="sub-maxbadge">Tối đa: <span id="max-${sec.id}">${sec.baseMax}</span>đ</span>
+        </div>
+        <button id="tgd-btn-${sec.id}" onclick="toggleTGD('${sec.id}')"
+          style="border:1.5px solid #CFD8DC;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#F5F5F5;font-family:'Be Vietnam Pro',sans-serif;margin-bottom:10px;transition:all .2s">
+          ⬜ TGD không áp dụng tháng này (OFF)
+        </button>
+        <div id="tgd-inputs-${sec.id}" class="input-row" style="display:none">
+          ${sec.inputs.map(inp => `
+            <div class="igrp">
+              <span class="ilbl">${inp.lbl}</span>
+              <input class="if" type="number" min="0" id="${inp.id}" placeholder="0" oninput="calc()">
+            </div>`).join('')}
+        </div>
+        <div class="result-row">
+          <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sec.id}">0</div></div>
+          <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sec.id}">0</div></div>
+          <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sec.id}">0</div></div>
+          <div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sec.id}">—</div></div>
+        </div>
+        <textarea class="note-inp" id="note-${sec.id}" placeholder="Ghi chú..." rows="1"></textarea>
+      </div>`;
+  }
+  const hasRatio = sec.type==='ratio';
   return `
     <div class="sub-crit">
       <div class="sub-head">
@@ -700,37 +967,70 @@ function renderSingleBody(sec) {
         <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sec.id}">0</div></div>
         <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sec.id}">0</div></div>
         <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sec.id}">0</div></div>
-        ${sec.type==='ratio'||sec.type==='ratio_cn' ? `<div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sec.id}">—</div></div>` : ''}
+        ${hasRatio ? `<div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sec.id}">—</div></div>` : ''}
       </div>
       <textarea class="note-inp" id="note-${sec.id}" placeholder="Ghi chú..." rows="1"></textarea>
     </div>`;
 }
 
 function renderSubBody(sec) {
-  return sec.sub.map(sub => `
-    <div class="sub-crit">
-      <div class="sub-head">
-        <div>
-          <div class="sub-name">${sub.name}</div>
-          <div class="sub-std">${sub.std}</div>
+  return sec.sub.map(sub => {
+    if (sub.hasTgdToggle) {
+      return `
+        <div class="sub-crit">
+          <div class="sub-head">
+            <div>
+              <div class="sub-name">${sub.name}</div>
+              <div class="sub-std">${sub.std}</div>
+            </div>
+            <span class="sub-maxbadge">Tối đa: ${sub.baseMax}đ</span>
+          </div>
+          <button id="tgd-btn-${sub.id}" onclick="toggleTGD('${sub.id}')"
+            style="border:1.5px solid #CFD8DC;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#F5F5F5;font-family:'Be Vietnam Pro',sans-serif;margin-bottom:10px;transition:all .2s">
+            ⬜ TGD không áp dụng tháng này (OFF)
+          </button>
+          <div id="tgd-inputs-${sub.id}" class="input-row" style="display:none">
+            ${sub.inputs.map(inp => `
+              <div class="igrp">
+                <span class="ilbl">${inp.lbl}</span>
+                <input class="if" type="number" min="0" id="${inp.id}" placeholder="0" oninput="calc()">
+              </div>`).join('')}
+          </div>
+          <div class="result-row">
+            <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sub.id}">0</div></div>
+            <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sub.id}">0</div></div>
+            <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sub.id}">0</div></div>
+            <div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sub.id}">—</div></div>
+          </div>
+          <textarea class="note-inp" id="note-${sub.id}" placeholder="Ghi chú..." rows="1"></textarea>
+        </div>`;
+    }
+    const hasRatio = sub.type==='ratio'||sub.type==='ratio_conv';
+    return `
+      <div class="sub-crit">
+        <div class="sub-head">
+          <div>
+            <div class="sub-name">${sub.name}</div>
+            <div class="sub-std">${sub.std}</div>
+          </div>
+          <span class="sub-maxbadge">Tối đa: ${sub.baseMax}đ</span>
         </div>
-        <span class="sub-maxbadge">Tối đa: ${sub.baseMax}đ</span>
-      </div>
-      <div class="input-row">
-        ${sub.inputs.map(inp => `
-          <div class="igrp${sub.inputs.length===1?' igrp-wide':''}">
-            <span class="ilbl">${inp.lbl}</span>
-            <input class="if${inp.vio?' vio':''}" type="number" min="0" id="${inp.id}" placeholder="0" oninput="calc()">
-          </div>`).join('')}
-      </div>
-      <div class="result-row">
-        <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sub.id}">0</div></div>
-        <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sub.id}">0</div></div>
-        <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sub.id}">0</div></div>
-        ${(sub.type==='ratio'||sub.type==='ratio_conv') ? `<div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sub.id}">—</div></div>` : ''}
-      </div>
-      <textarea class="note-inp" id="note-${sub.id}" placeholder="Ghi chú..." rows="1"></textarea>
-    </div>`).join('');
+        <div class="input-row">
+          ${sub.inputs.map(inp => `
+            <div class="igrp${sub.inputs.length===1?' igrp-wide':''}">
+              <span class="ilbl">${inp.lbl}</span>
+              <input class="if${inp.vio?' vio':''}" type="number" min="0" id="${inp.id}" placeholder="0" oninput="calc()">
+            </div>`).join('')}
+        </div>
+        <div class="result-row">
+          <div class="res-box rb-earn"><div class="res-lbl">Điểm đạt</div><div class="res-val" id="re-${sub.id}">0</div></div>
+          <div class="res-box rb-ded"><div class="res-lbl">Điểm trừ</div><div class="res-val" id="rd-${sub.id}">0</div></div>
+          <div class="res-box rb-net"><div class="res-lbl">Thực nhận</div><div class="res-val" id="rn-${sub.id}">0</div></div>
+          ${hasRatio ? `<div class="res-box rb-pct"><div class="res-lbl">Tỷ lệ</div><div class="res-val" id="rp-${sub.id}">—</div></div>` : ''}
+        </div>
+        <textarea class="note-inp" id="note-${sub.id}" placeholder="Ghi chú..." rows="1"></textarea>
+      </div>`;
+  }).join('');
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -744,31 +1044,23 @@ function toggleSec(id) {
 }
 
 // ══════════════════════════════════════════════════════════════
-//  UPDATE SECTION DISABLED STATE
+//  WEIGHT BAR
 // ══════════════════════════════════════════════════════════════
-function updateSectionStates() {
+function updateWeightBar() {
   const role = ROLES[curRole];
+  const colors = ['ws1','ws2','ws3','ws4','ws5','ws6','ws7'];
+  let ci = 0;
+  const segs = [];
   role.sections.forEach(sec => {
-    const el = $('sec-' + sec.id);
-    if (!el) return;
-    const mx = getSectionMax(sec);
-    if (sec.toggleKey) {
-      el.classList.toggle('disabled', !toggleState[sec.toggleKey]);
-    }
-    // update dynamic max display
-    if (sec.isDynamic) {
-      const badge = el.querySelector('.sec-pts');
-      if (badge) badge.textContent = mx + 'đ';
-      const maxEl = el.querySelector(`#max-${sec.id}`);
-      if (maxEl) maxEl.textContent = mx;
-    }
-    // update score display max
-    const scoreEl = $('score-' + sec.id);
-    if (scoreEl) {
-      const cur = scoreEl.textContent.split('/')[0].trim();
-      scoreEl.textContent = cur + ' / ' + mx;
-    }
+    segs.push({ label: sec.name, pct: sec.baseMax, cls: colors[ci % colors.length] });
+    ci++;
   });
+  $('wbar').innerHTML = segs.map(s =>
+    `<div class="wbar-seg ${s.cls}" style="width:${s.pct}%" title="${s.label}: ${s.pct}đ">
+      ${s.pct >= 8 ? s.pct+'đ' : ''}
+    </div>`).join('');
+  $('wleg').innerHTML = segs.map(s =>
+    `<div class="wleg"><div class="wleg-dot ${s.cls}"></div>${s.label}: <b>${s.pct}đ</b></div>`).join('');
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -779,56 +1071,102 @@ function clamp(x, mn, mx) { return Math.min(Math.max(x, mn), mx); }
 
 function calcSub(sub) {
   const mx = sub.baseMax;
+  if (sub.hasTgdToggle) {
+    const on = tgdOn[sub.id] || false;
+    if (!on) return { earn: mx, ded: 0, net: mx };
+    const kpi = v(sub.inputs[0].id), act = v(sub.inputs[1].id);
+    const pct = kpi > 0 ? (act/kpi) : 0;
+    const earn = clamp(pct * mx, 0, mx);
+    const pctEl = $('rp-'+sub.id);
+    if (pctEl) pctEl.textContent = kpi > 0 ? (pct*100).toFixed(1)+'%' : '—';
+    return { earn, ded:0, net: earn };
+  }
   if (sub.type === 'ratio_conv') {
     const total = v(sub.inputs[0].id), act = v(sub.inputs[1].id);
-    const pct = total > 0 ? (act / total) : 0;
-    const earn = clamp((pct / 0.5) * mx, 0, mx);
-    const pctEl = $('rp-' + sub.id);
+    const pct = total > 0 ? (act/total) : 0;
+    const earn = clamp((pct/0.5)*mx, 0, mx);
+    const pctEl = $('rp-'+sub.id);
     if (pctEl) pctEl.textContent = total > 0 ? (pct*100).toFixed(1)+'%' : '—';
-    return { earn, ded: 0, net: earn };
-  } else if (sub.type === 'ratio') {
-    const kpiId = sub.inputs[0].id;
-    const actId = sub.inputs[1].id;
-    const kpi = v(kpiId), act = v(actId);
-    const pct = kpi > 0 ? (act / kpi) : 0;
-    const earn = clamp(pct * mx, 0, mx);
-    const pctEl = $('rp-' + sub.id);
-    if (pctEl) pctEl.textContent = kpi > 0 ? (pct*100).toFixed(1)+'%' : '—';
-    return { earn, ded: 0, net: earn };
-  } else {
-    const vio = v(sub.inputs[0].id);
-    const ded = clamp(vio * sub.dp, 0, mx);
-    return { earn: mx, ded, net: clamp(mx - ded, 0, mx) };
+    return { earn, ded:0, net: earn };
   }
+  if (sub.type === 'ratio') {
+    const kpi = v(sub.inputs[0].id), act = v(sub.inputs[1].id);
+    const pct = kpi > 0 ? (act/kpi) : 0;
+    const earn = clamp(pct*mx, 0, mx);
+    const pctEl = $('rp-'+sub.id);
+    if (pctEl) pctEl.textContent = kpi > 0 ? (pct*100).toFixed(1)+'%' : '—';
+    return { earn, ded:0, net: earn };
+  }
+  // deduct
+  const vio = v(sub.inputs[0].id);
+  const ded = clamp(vio*(sub.dp||2), 0, mx);
+  return { earn: mx, ded, net: clamp(mx-ded, 0, mx) };
 }
 
 function calcSingle(sec) {
-  const mx = getSectionMax(sec);
-  if (mx === 0) return { earn:0, ded:0, net:0 };
-
+  const mx = sec.baseMax;
+  if (sec.isTC5) return calcTC5(sec);
+  if (sec.type === 'tgd') {
+    const on = tgdOn[sec.id] || false;
+    if (!on) return { earn: mx, ded:0, net: mx };
+    const kpi = v(sec.inputs[0].id), act = v(sec.inputs[1].id);
+    const pct = kpi > 0 ? (act/kpi) : 0;
+    const earn = clamp(pct*mx, 0, mx);
+    const pctEl = $('rp-'+sec.id);
+    if (pctEl) pctEl.textContent = kpi>0 ? (pct*100).toFixed(1)+'%' : '—';
+    return { earn, ded:0, net:earn };
+  }
   if (sec.type === 'ratio') {
     const kpi = v(sec.inputs[0].id), act = v(sec.inputs[1].id);
     const pct = kpi > 0 ? (act/kpi) : 0;
-    const earn = clamp(pct * mx, 0, mx);
-    const pctEl = $('rp-' + sec.id);
-    if (pctEl) pctEl.textContent = kpi > 0 ? (pct*100).toFixed(1)+'%' : '—';
-    return { earn, ded:0, net: earn };
-  } else if (sec.type === 'ratio_cn') {
-    const tot  = v(sec.inputs[0].id);  // Tổng PH có công nợ
-    const done = v(sec.inputs[1].id);  // Số PH đã đóng đúng hạn
-    const exc  = v(sec.inputs[2].id);  // TH BGĐ duyệt gia hạn
-    // Tỷ lệ đạt = (đã đóng + gia hạn BGĐ) / tổng PH
-    const pct  = tot > 0 ? ((done + exc) / tot) : 0;
-    // >=95% = full điểm | <95% = tỷ lệ / 95% x điểm tối đa
-    const earn = tot > 0 ? clamp((pct >= 0.95 ? 1 : pct / 0.95) * mx, 0, mx) : 0;
-    const pctEl = $('rp-' + sec.id);
-    if (pctEl) pctEl.textContent = tot > 0 ? (pct*100).toFixed(1)+'%' : '—';
-    return { earn, ded:0, net: earn };
-  } else {
-    const vio = v(sec.inputs[0].id);
-    const ded = clamp(vio * (sec.dp||2), 0, mx);
-    return { earn: mx, ded, net: clamp(mx - ded, 0, mx) };
+    const earn = clamp(pct*mx, 0, mx);
+    const pctEl = $('rp-'+sec.id);
+    if (pctEl) pctEl.textContent = kpi>0 ? (pct*100).toFixed(1)+'%' : '—';
+    return { earn, ded:0, net:earn };
   }
+  // deduct
+  const vio = v(sec.inputs[0].id);
+  const ded = clamp(vio*(sec.dp||2), 0, mx);
+  return { earn:mx, ded, net:clamp(mx-ded, 0, mx) };
+}
+
+function calcTC5(sec) {
+  const mx = 10;
+  const mode = tc5Mode[curRole];
+  let earn = 0, ded = 0, net = 0;
+  if (mode === 'ps') {
+    const total = v(`ps5_total_${sec.id}`), done = v(`ps5_done_${sec.id}`);
+    const pct = total > 0 ? done/total : 1; // không phát sinh → full 10đ
+    let score;
+    if (total === 0) { score = 10; } // tự động full
+    else if (pct >= 0.9) { score = 10; }
+    else if (pct >= 0.7) { score = 8; }
+    else if (pct >= 0.5) { score = 5; }
+    else { score = 0; }
+    earn = score; net = score;
+    const pctEl = $('rp-'+sec.id);
+    if (pctEl) pctEl.textContent = total > 0 ? (pct*100).toFixed(0)+'%' : 'Tự động full';
+  } else if (mode === 'cn') {
+    const tot  = v(`cn5_tot_${sec.id}`);
+    const done = v(`cn5_done_${sec.id}`);
+    const exc  = v(`cn5_exc_${sec.id}`);
+    const pct  = tot > 0 ? (done+exc)/tot : 0;
+    let score;
+    if (tot === 0) { score = 0; }
+    else if (pct >= 0.95) { score = 10; }
+    else if (pct >= 0.90) { score = 6; }
+    else { score = 3; }
+    earn = score; net = score;
+    const pctEl = $('rp-'+sec.id);
+    if (pctEl) pctEl.textContent = tot>0 ? (pct*100).toFixed(1)+'%' : '—';
+  } else { // he
+    const kpi = v(`he5_kpi_${sec.id}`), act = v(`he5_act_${sec.id}`);
+    const pct = kpi > 0 ? act/kpi : 0;
+    earn = clamp(pct*mx, 0, mx); net = earn;
+    const pctEl = $('rp-'+sec.id);
+    if (pctEl) pctEl.textContent = kpi>0 ? (pct*100).toFixed(1)+'%' : '—';
+  }
+  return { earn, ded:0, net };
 }
 
 function setResult(id, r) {
@@ -839,15 +1177,14 @@ function setResult(id, r) {
 }
 
 function calc() {
-  updateSectionStates();
   const role = ROLES[curRole];
   let totalEarn = 0, totalDed = 0;
 
   role.sections.forEach(sec => {
-    const mx = getSectionMax(sec);
+    const mx = sec.baseMax;
     let secEarn = 0, secDed = 0, secNet = 0;
 
-    if (sec.single) {
+    if (sec.single || sec.isTC5) {
       const r = calcSingle(sec);
       setResult(sec.id, r);
       secEarn = r.earn; secDed = r.ded; secNet = r.net;
@@ -859,31 +1196,46 @@ function calc() {
       });
     }
 
-    const scoreEl = $('score-' + sec.id);
+    const scoreEl = $('score-'+sec.id);
     if (scoreEl) scoreEl.textContent = secNet.toFixed(1) + ' / ' + mx;
-
-    if (!sec.toggleKey || toggleState[sec.toggleKey]) {
-      totalEarn += secEarn;
-      totalDed += secDed;
-    }
+    totalEarn += secEarn;
+    totalDed  += secDed;
   });
 
   const net = clamp(totalEarn - totalDed, 0, 100);
   $('d-earn').textContent = totalEarn.toFixed(1);
-  $('d-ded').textContent = totalDed.toFixed(1);
-  $('d-net').textContent = net.toFixed(1);
+  $('d-ded').textContent  = totalDed.toFixed(1);
+  $('d-net').textContent  = net.toFixed(1);
+  $('d-tot').textContent  = 100;
 
   // Rating
   let rating, cls;
-  if (net >= 95) { rating = '🌟 Tốt – Đạt'; cls = 'r-good'; }
-  else if (net >= 90) { rating = '👍 Khá'; cls = 'r-ok'; }
-  else { rating = '⚠️ Cần cải thiện'; cls = 'r-bad'; }
+  if (net >= 95)      { rating = '🌟 Xuất sắc'; cls = 'r-xuat-sac'; }
+  else if (net >= 90) { rating = '👍 Tốt'; cls = 'r-tot'; }
+  else if (net >= 80) { rating = '✅ Đạt'; cls = 'r-dat'; }
+  else                { rating = '⚠️ Cần cải thiện'; cls = 'r-bad'; }
   $('d-rpill').innerHTML = `<span class="rating-pill ${cls}">${rating}</span>`;
 
-  // Total max
-  let tot = 0;
-  role.sections.forEach(sec => { tot += getSectionMax(sec); });
-  $('d-tot').textContent = tot;
+  // Thưởng vượt KPI
+  updateBonusCard(net);
+}
+
+function updateBonusCard(net) {
+  const card = $('bonus-card');
+  const detail = $('bonus-detail');
+  if (net < 95) {
+    card.classList.remove('show');
+    return;
+  }
+  card.classList.add('show');
+  const bonusMap = {
+    tvts:   '• TC1a – GDM cá nhân vượt 100% KPI tháng → +500k\n• TC2d – TGD cá nhân lũy kế vượt 100% → +500k\n→ Tối đa +1.000k/tháng',
+    admin:  '• Toàn trường đạt KPI GDM tháng (Closed Won ≥ KPI tổng trường) → +500k cố định\n• Không áp dụng thưởng TGD',
+    tnhom:  '• TC1a – GDM nhóm vượt 100% KPI tháng → +500k\n• TC1b – TGD nhóm lũy kế vượt 100% → +500k\n→ Tối đa +1.000k/tháng',
+    tphong: '• TC1 – GDM toàn trường vượt 100% KPI tháng → +500k\n• TC2 – TGD toàn trường lũy kế vượt 100% → +500k\n→ Tối đa +1.000k/tháng',
+  };
+  detail.innerHTML = (bonusMap[curRole]||'').split('\n').map(l =>
+    `<div class="bonus-row">📌 ${l.replace(/^•\s*/,'')}</div>`).join('');
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -894,6 +1246,14 @@ function resetAll(silent=false) {
   document.querySelectorAll('.if').forEach(el => { if (!el.readOnly) el.value = ''; });
   document.querySelectorAll('.note-inp').forEach(el => el.value = '');
   if (!silent) $('i-name').value = '';
+  tgdOn = {};
+  // reset TGD buttons display
+  document.querySelectorAll('[id^="tgd-btn-"]').forEach(btn => {
+    btn.textContent = '⬜ TGD không áp dụng tháng này (OFF)';
+    btn.style.background = '#F5F5F5';
+    btn.style.borderColor = '#CFD8DC';
+  });
+  document.querySelectorAll('[id^="tgd-inputs-"]').forEach(el => el.style.display = 'none');
   calc();
 }
 
@@ -909,42 +1269,37 @@ function exportExcel() {
 
   const rows = [
     [`BẢNG ĐÁNH GIÁ HIỆU SUẤT – ${role.label.toUpperCase()}`],
-    ['Họ và tên', name],
-    ['Tháng / Năm', month],
-    ['Người đánh giá', rev],
-    ['Cơ sở', dept],
+    ['Họ và tên', name], ['Tháng / Năm', month], ['Người đánh giá', rev], ['Cơ sở', dept],
     [],
     ['TIÊU CHÍ', 'TIÊU CHUẨN', 'ĐIỂM ĐẠT', 'ĐIỂM TRỪ', 'THỰC NHẬN', 'GHI CHÚ'],
   ];
 
   role.sections.forEach(sec => {
-    const mx = getSectionMax(sec);
-    rows.push([`${sec.num}. ${sec.name} (${mx}đ)`, '', '', '', '', '']);
-    if (sec.single) {
-      rows.push([
-        '  ' + (sec.std || ''),
+    rows.push([`${sec.num}. ${sec.name} (${sec.baseMax}đ)`, '', '', '', '', '']);
+    if (sec.isTC5) {
+      rows.push(['  TC5 – Chế độ: ' + {ps:'Phát sinh',cn:'Công nợ',he:'Hè'}[tc5Mode[curRole]],
         '',
-        $('re-'+sec.id)?.textContent || '',
-        $('rd-'+sec.id)?.textContent || '',
-        $('rn-'+sec.id)?.textContent || '',
-        $('note-'+sec.id)?.value || '',
+        $('re-'+sec.id)?.textContent||'',
+        $('rd-'+sec.id)?.textContent||'',
+        $('rn-'+sec.id)?.textContent||'',
+        $('note-'+sec.id)?.value||'',
       ]);
+    } else if (sec.single) {
+      rows.push(['  '+(sec.std||''), '',
+        $('re-'+sec.id)?.textContent||'', $('rd-'+sec.id)?.textContent||'',
+        $('rn-'+sec.id)?.textContent||'', $('note-'+sec.id)?.value||'']);
     } else {
       sec.sub.forEach(sub => {
-        rows.push([
-          '  ' + sub.name,
-          sub.std,
-          $('re-'+sub.id)?.textContent || '',
-          $('rd-'+sub.id)?.textContent || '',
-          $('rn-'+sub.id)?.textContent || '',
-          $('note-'+sub.id)?.value || '',
-        ]);
+        rows.push(['  '+sub.name, sub.std,
+          $('re-'+sub.id)?.textContent||'', $('rd-'+sub.id)?.textContent||'',
+          $('rn-'+sub.id)?.textContent||'', $('note-'+sub.id)?.value||'']);
       });
     }
   });
 
   rows.push([]);
-  rows.push(['TỔNG KẾT', '', $('d-earn').textContent, $('d-ded').textContent, $('d-net').textContent, $('d-rpill').textContent]);
+  rows.push(['TỔNG KẾT','', $('d-earn').textContent, $('d-ded').textContent, $('d-net').textContent,
+    document.querySelector('.rating-pill')?.textContent||'']);
 
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws['!cols'] = [{wch:44},{wch:40},{wch:12},{wch:12},{wch:14},{wch:30}];
@@ -952,7 +1307,6 @@ function exportExcel() {
   XLSX.utils.book_append_sheet(wb, ws, 'Đánh giá');
   XLSX.writeFile(wb, `DanhGia_${role.label.replace(/\s/g,'_')}_${name.replace(/\s/g,'_')}_${month}.xlsx`);
 }
-
 
 // ══════════════════════════════════════════════════════════════
 //  GOOGLE SHEET URLS
@@ -974,125 +1328,72 @@ function closeSubmit() {
 }
 
 function showSubmitState(state, msg) {
-  const icons = { loading:'⏳', success:'✅', error:'❌' };
+  const icons  = { loading:'⏳', success:'✅', error:'❌' };
   const titles = { loading:'Đang gửi dữ liệu...', success:'Nộp kết quả thành công!', error:'Gửi thất bại' };
-  $('s-icon').textContent = icons[state];
+  $('s-icon').textContent  = icons[state];
   $('s-title').textContent = titles[state];
-  $('s-msg').textContent = msg;
+  $('s-msg').textContent   = msg;
   $('s-close').style.display = state !== 'loading' ? 'inline-block' : 'none';
-  const box = $('submit-box-inner');
-  box.className = state === 'error' ? 'submit-err' : 'submit-box';
+  $('submit-box-inner').className = state === 'error' ? 'submit-err' : 'submit-box';
 }
 
 function buildRowData() {
   const role = ROLES[curRole];
-  const name = $('i-name').value || '';
-  const month = $('i-month').value || '';
+  const name = $('i-name').value||'';
+  const month = $('i-month').value||'';
   const monthFmt = month ? month.split('-').reverse().join('/') : '—';
-  const rev = $('i-rev').value || '';
-  const dept = $('i-dept').value || '';
-  const now = new Date().toLocaleString('vi-VN');
+  const rev  = $('i-rev').value||'';
+  const dept = $('i-dept').value||'';
+  const now  = new Date().toLocaleString('vi-VN');
+  const getRn = id => parseFloat($('rn-'+id)?.textContent)||0;
+  const getV  = id => parseFloat($(id)?.value)||0;
 
-  const getRn = id => parseFloat($('rn-'+id)?.textContent) || 0;
-  const getV = id => parseFloat($(id)?.value) || 0;
+  const baseRow = [now, name, monthFmt, dept, rev, role.label,
+    $('d-tot').textContent, $('d-earn').textContent, $('d-ded').textContent, $('d-net').textContent,
+    document.querySelector('.rating-pill')?.textContent?.trim()||'',
+    'TC5:'+tc5Mode[curRole]];
 
-  let row;
-  if (curRole === 'tvts') {
-    row = [
-      now, name, monthFmt, dept, rev, 'Tư vấn Tuyển sinh',
-      // GDM
-      getV('gdm_kpi'), getV('gdm_act'), getRn('gdm'),
-      getV('conv_kpi'), getV('conv_act'), getRn('conv'),
-      getV('leads_v'), getRn('leads'),
-      getV('crm_v'), getRn('crm'),
-      // TGD
-      getV('phhs_v'), getRn('phhs'),
-      getV('tb_v'), getRn('tb'),
-      getV('pa_v'), getRn('pa'),
-      // 3,4,5
-      getV('dt_v'), getRn('s3'),
-      getV('tt_v'), getRn('s4'),
-      getV('ps_v'), getRn('s5'),
-      // Hè
-      toggleState.he ? 'ON' : 'OFF',
-      toggleState.he ? getV('he_kpi') : '', toggleState.he ? getV('he_act') : '', toggleState.he ? getRn('s7') : '',
-      // CN
-      toggleState.cn ? 'ON' : 'OFF',
-      toggleState.cn ? getV('cn_t') : '', toggleState.cn ? getV('cn_d') : '', toggleState.cn ? getV('cn_exc') : '', toggleState.cn ? getRn('s6') : '',
-      // Tổng
-      $('d-tot').textContent, $('d-earn').textContent, $('d-ded').textContent, $('d-net').textContent,
-      $('d-rpill').textContent.replace(/[^\w\s–À-ỹ]/gu,'').trim(),
-      // TP đánh giá (để trống, TP tự điền trong Sheet)
-      '', '', ''
-    ];
-  } else {
-    row = [
-      now, name, monthFmt, dept, rev, 'Admin Tuyển sinh',
-      // GDM Admin
-      getV('agdm_kpi'), getV('agdm_act'), getRn('agdm'),
-      getV('afb_v'), getRn('afb'),
-      getV('atxl_v'), getRn('atxl'),
-      // TGD Admin
-      getV('aphhs_v'), getRn('aphhs'),
-      getV('ahs_v'), getRn('ahs'),
-      getV('adf_v'), getRn('adf'),
-      // 3,4,5
-      getV('adt_v'), getRn('as3'),
-      getV('att_v'), getRn('as4'),
-      getV('aps_v'), getRn('as5'),
-      // Hè
-      toggleState.he ? 'ON' : 'OFF',
-      toggleState.he ? getV('ahe_kpi') : '', toggleState.he ? getV('ahe_act') : '', toggleState.he ? getRn('as6') : '',
-      // Tổng
-      $('d-tot').textContent, $('d-earn').textContent, $('d-ded').textContent, $('d-net').textContent,
-      $('d-rpill').textContent.replace(/[^\w\s–À-ỹ]/gu,'').trim(),
-      // TP đánh giá (để trống)
-      '', '', ''
-    ];
-  }
-  return row;
+  // Append section scores
+  const scores = [];
+  role.sections.forEach(sec => {
+    if (sec.isTC5) {
+      scores.push(getRn(sec.id));
+    } else if (sec.single) {
+      scores.push(getRn(sec.id));
+    } else {
+      sec.sub.forEach(sub => scores.push(getRn(sub.id)));
+    }
+  });
+
+  return [...baseRow, ...scores, '', '', ''];
 }
 
 async function submitData() {
-  // Validate
-  const name = $('i-name').value.trim();
+  const name  = $('i-name').value.trim();
   const month = $('i-month').value;
   const monthFmt = month ? month.split('-').reverse().join('/') : '—';
-  const dept = $('i-dept').value;
-  if (!name) { alert('Vui lòng nhập Họ và tên!'); return; }
+  const dept  = $('i-dept').value;
+  if (!name)  { alert('Vui lòng nhập Họ và tên!'); return; }
   if (!month) { alert('Vui lòng chọn Tháng / Năm!'); return; }
-  if (!dept) { alert('Vui lòng chọn Trường / Cơ sở!'); return; }
+  if (!dept)  { alert('Vui lòng chọn Trường / Cơ sở!'); return; }
 
   const url = SHEET_URLS[dept];
   if (!url) { alert('Không tìm thấy Google Sheet cho trường này!'); return; }
 
-  // Show loading
   $('submit-overlay').classList.add('open');
   showSubmitState('loading', 'Đang gửi dữ liệu lên hệ thống...');
   $('btn-submit').disabled = true;
 
   try {
-    const payload = {
-      role: curRole,
-      row: buildRowData()
-    };
-
-    const resp = await fetch(url, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+    await fetch(url, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ role: curRole, row: buildRowData() })
     });
-
-    // no-cors = opaque response, nếu không throw thì coi như thành công
     showSubmitState('success',
-      `Đánh giá của ${name} (${monthFmt}) đã được ghi nhận thành công! Nội dung đánh giá sẽ được reset sau khi chọn nút ĐÓNG.`
-    );
-
-    // Người dùng tự nhấn Đóng để reset form
-
+      `Đánh giá của ${name} (${monthFmt}) đã được ghi nhận thành công! Nội dung đánh giá sẽ được reset sau khi chọn nút ĐÓNG.`);
   } catch(err) {
-    showSubmitState('error', 'Có lỗi xảy ra: ' + err.message + '. Vui lòng thử lại hoặc liên hệ quản trị viên.');
+    showSubmitState('error', 'Có lỗi xảy ra: '+err.message+'. Vui lòng thử lại hoặc liên hệ quản trị viên.');
   } finally {
     $('btn-submit').disabled = false;
   }
