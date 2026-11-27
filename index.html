@@ -756,9 +756,11 @@ function toggleTGD(subId) {
   tgdOn[subId] = !tgdOn[subId];
   const btn = $('tgd-btn-' + subId);
   if (btn) {
-    btn.textContent = tgdOn[subId] ? '✅ TGD đang theo dõi (ON)' : '⬜ TGD không áp dụng tháng này (OFF)';
-    btn.style.background = tgdOn[subId] ? '#E8F5E9' : '#F5F5F5';
-    btn.style.borderColor = tgdOn[subId] ? '#4CAF50' : '#CFD8DC';
+    btn.innerHTML = tgdOn[subId]
+      ? '<span style="color:#2E7D32;font-weight:800">● ON</span> &nbsp;|&nbsp; <span style="color:#B0BEC5">OFF</span>'
+      : '<span style="color:#B0BEC5">ON</span> &nbsp;|&nbsp; <span style="color:#C62828;font-weight:800">● OFF</span>';
+    btn.style.background = tgdOn[subId] ? '#E8F5E9' : '#FFF3E0';
+    btn.style.borderColor = tgdOn[subId] ? '#4CAF50' : '#FF8F00';
   }
   const inp = $('tgd-inputs-' + subId);
   if (inp) inp.style.display = tgdOn[subId] ? 'flex' : 'none';
@@ -852,22 +854,18 @@ function tc5PanelHTML(sec, mode) {
           <div>
             <div class="sub-name">Công nợ học phí</div>
             <div class="sub-std">Tỷ lệ PHHS đóng học phí đúng hạn · Không tính TH BGĐ đã phê duyệt gia hạn</div>
-            <div class="sub-std" style="margin-top:4px">≥95% → 10đ · 90–94% → 6đ · &lt;90% → 3đ</div>
+            <div class="sub-std" style="margin-top:4px">Thực đạt / KPI công nợ × 10đ · Tuyến tính 0–10đ</div>
           </div>
           <span class="sub-maxbadge">Tối đa: 10đ</span>
         </div>
         <div class="input-row">
           <div class="igrp">
-            <span class="ilbl">Tổng PHHS có công nợ</span>
-            <input class="if" type="number" min="0" id="cn5_tot_${sec.id}" placeholder="0" oninput="calc()">
+            <span class="ilbl">KPI công nợ (chỉ tiêu PHHS)</span>
+            <input class="if" type="number" min="0" id="cn5_kpi_${sec.id}" placeholder="0" oninput="calc()">
           </div>
           <div class="igrp">
             <span class="ilbl">Số PHHS đã đóng đúng hạn</span>
             <input class="if" type="number" min="0" id="cn5_done_${sec.id}" placeholder="0" oninput="calc()">
-          </div>
-          <div class="igrp">
-            <span class="ilbl">TH BGĐ duyệt gia hạn</span>
-            <input class="if" type="number" min="0" id="cn5_exc_${sec.id}" placeholder="0" oninput="calc()">
           </div>
         </div>
         <div class="result-row">
@@ -928,8 +926,8 @@ function renderSingleBody(sec) {
           <span class="sub-maxbadge">Tối đa: <span id="max-${sec.id}">${sec.baseMax}</span>đ</span>
         </div>
         <button id="tgd-btn-${sec.id}" onclick="toggleTGD('${sec.id}')"
-          style="border:1.5px solid #CFD8DC;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#F5F5F5;font-family:'Be Vietnam Pro',sans-serif;margin-bottom:10px;transition:all .2s">
-          ⬜ TGD không áp dụng tháng này (OFF)
+          style="border:1.5px solid #FF8F00;border-radius:8px;padding:7px 18px;font-size:12px;cursor:pointer;background:#FFF3E0;font-family:'Be Vietnam Pro',sans-serif;margin-bottom:10px;transition:all .2s;letter-spacing:.3px">
+          <span style="color:#B0BEC5">ON</span> &nbsp;|&nbsp; <span style="color:#C62828;font-weight:800">● OFF</span>
         </button>
         <div id="tgd-inputs-${sec.id}" class="input-row" style="display:none">
           ${sec.inputs.map(inp => `
@@ -986,8 +984,8 @@ function renderSubBody(sec) {
             <span class="sub-maxbadge">Tối đa: ${sub.baseMax}đ</span>
           </div>
           <button id="tgd-btn-${sub.id}" onclick="toggleTGD('${sub.id}')"
-            style="border:1.5px solid #CFD8DC;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#F5F5F5;font-family:'Be Vietnam Pro',sans-serif;margin-bottom:10px;transition:all .2s">
-            ⬜ TGD không áp dụng tháng này (OFF)
+            style="border:1.5px solid #FF8F00;border-radius:8px;padding:7px 18px;font-size:12px;cursor:pointer;background:#FFF3E0;font-family:'Be Vietnam Pro',sans-serif;margin-bottom:10px;transition:all .2s;letter-spacing:.3px">
+            <span style="color:#B0BEC5">ON</span> &nbsp;|&nbsp; <span style="color:#C62828;font-weight:800">● OFF</span>
           </button>
           <div id="tgd-inputs-${sub.id}" class="input-row" style="display:none">
             ${sub.inputs.map(inp => `
@@ -1147,18 +1145,12 @@ function calcTC5(sec) {
     const pctEl = $('rp-'+sec.id);
     if (pctEl) pctEl.textContent = total > 0 ? (pct*100).toFixed(0)+'%' : 'Tự động full';
   } else if (mode === 'cn') {
-    const tot  = v(`cn5_tot_${sec.id}`);
+    const kpi  = v(`cn5_kpi_${sec.id}`);
     const done = v(`cn5_done_${sec.id}`);
-    const exc  = v(`cn5_exc_${sec.id}`);
-    const pct  = tot > 0 ? (done+exc)/tot : 0;
-    let score;
-    if (tot === 0) { score = 0; }
-    else if (pct >= 0.95) { score = 10; }
-    else if (pct >= 0.90) { score = 6; }
-    else { score = 3; }
-    earn = score; net = score;
+    const pct  = kpi > 0 ? done/kpi : 0;
+    earn = clamp(pct * mx, 0, mx); net = earn;
     const pctEl = $('rp-'+sec.id);
-    if (pctEl) pctEl.textContent = tot>0 ? (pct*100).toFixed(1)+'%' : '—';
+    if (pctEl) pctEl.textContent = kpi>0 ? (pct*100).toFixed(1)+'%' : '—';
   } else { // he
     const kpi = v(`he5_kpi_${sec.id}`), act = v(`he5_act_${sec.id}`);
     const pct = kpi > 0 ? act/kpi : 0;
@@ -1249,9 +1241,9 @@ function resetAll(silent=false) {
   tgdOn = {};
   // reset TGD buttons display
   document.querySelectorAll('[id^="tgd-btn-"]').forEach(btn => {
-    btn.textContent = '⬜ TGD không áp dụng tháng này (OFF)';
-    btn.style.background = '#F5F5F5';
-    btn.style.borderColor = '#CFD8DC';
+    btn.innerHTML = '<span style="color:#B0BEC5">ON</span> &nbsp;|&nbsp; <span style="color:#C62828;font-weight:800">● OFF</span>';
+    btn.style.background = '#FFF3E0';
+    btn.style.borderColor = '#FF8F00';
   });
   document.querySelectorAll('[id^="tgd-inputs-"]').forEach(el => el.style.display = 'none');
   calc();
